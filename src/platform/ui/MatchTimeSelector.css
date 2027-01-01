@@ -1,0 +1,9 @@
+.match-time { display: grid; gap: .45rem; width: min(100%, 260px); margin: .25rem auto; }
+.match-time__label { color: var(--ivory-muted, #bcb5a8); font-size: .75rem; letter-spacing: .08em; }
+.match-time__options { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; }
+.match-time__options button { background: #171719; color: #d1c8b8; border: 1px solid #484136; border-radius: 5px; padding: .55rem .35rem; font: inherit; font-size: .75rem; font-weight: 600; letter-spacing: .05em; cursor: pointer; }
+.match-time__options button[aria-pressed="true"] { color: #f1d29a; border-color: #c6a56b; background: #30271c; }
+.match-time__options button:focus-visible { outline: 2px solid #e3c38a; outline-offset: 2px; }
+.match-time__options button:disabled { cursor: default; }
+.game-page .player-card--active .player-timer, .game-page .player-card--turn .player-timer { color: #e8c88f; }
+.match-time-start { display: flex; flex-direction: column; align-items: center; gap: .8rem; }

@@ -1,0 +1,30 @@
+.settings-center { display: grid; gap: 1.4rem; }
+.settings-center section { display: grid; gap: .8rem; }
+.settings-center h3, .settings-channel__top span { display: flex; align-items: center; gap: .55rem; }
+.settings-center h3 { color: var(--gold-bright); font-size: 1rem; font-weight: 600; }
+.settings-languages, .settings-channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.settings-language, .settings-channel {
+  border: 1px solid var(--gold-border); border-radius: 12px; background: rgba(255,255,255,.025);
+}
+.settings-language {
+  display: flex; align-items: center; gap: .65rem; padding: .75rem;
+  text-align: left; transition: background .2s, border-color .2s, transform .2s;
+}
+.settings-language:hover { background: rgba(212,180,124,.09); }
+.settings-language.is-selected { border-color: var(--gold); background: rgba(212,180,124,.13); color: var(--gold-bright); }
+.settings-language svg:last-child:not(.settings-flag) { margin-left: auto; flex-shrink: 0; }
+.settings-flag { width: 32px; height: 22px; flex-shrink: 0; border-radius: 4px; overflow: hidden; }
+.settings-channel { padding: .8rem; display: grid; gap: .65rem; }
+.settings-channel__top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .9rem; }
+.settings-channel__top svg { color: var(--gold); flex-shrink: 0; }
+.settings-toggle { width: 38px; height: 22px; padding: 3px; border: 1px solid var(--gold-border); border-radius: 20px; background: #29292f; flex-shrink: 0; }
+.settings-toggle i { display: block; width: 14px; height: 14px; background: #aaa; border-radius: 50%; transition: transform .2s, background .2s; }
+.settings-toggle[aria-checked="true"] { background: #76603b; }
+.settings-toggle[aria-checked="true"] i { transform: translateX(16px); background: var(--gold-bright); }
+.settings-volume { display: flex; align-items: center; gap: .5rem; font-size: .72rem; color: var(--ivory-muted); }
+.settings-volume input { min-width: 30px; width: 100%; accent-color: var(--gold); cursor: pointer; }
+.settings-volume output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 540px) {
+  .settings-channels { grid-template-columns: 1fr; }
+  .settings-language { padding: .6rem; gap: .4rem; font-size: .85rem; }
+}

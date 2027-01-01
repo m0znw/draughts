@@ -1,0 +1,148 @@
+/* Shared board effects */
+.board-piece-motion {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.board-piece-motion > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.board-piece-motion .chess-piece { width: 88%; height: 88%; }
+.checkers-board__cell { overflow: visible; }
+.checkers-board__grid { overflow: hidden; }
+.checkers-board__cell--selected, .chess-board__cell--selected,
+.checkers-board__cell--legal, .checkers-board__cell--capture-dest,
+.checkers-board__cell--capture-source { outline: none; box-shadow: none; }
+.checkers-board__cell--selected::after, .chess-board__cell--selected::after {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 2px solid #e6cb93;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #d4b47c66, inset 0 0 8px #d4b47c44;
+  z-index: 4;
+  pointer-events: none;
+  animation: selection-in 180ms ease-out;
+}
+.board-move-hint {
+  position: absolute;
+  z-index: 5;
+  width: 27%;
+  aspect-ratio: 1;
+  border: 1px solid #e6cb93aa;
+  border-radius: 50%;
+  background: #c5a66a66;
+  box-shadow: 0 0 7px #d4b47c55;
+  pointer-events: none;
+  animation: selection-in 180ms ease-out;
+}
+.board-move-hint--capture {
+  width: 78%;
+  border: 2px solid #e6cb93ee;
+  background: transparent;
+}
+.board-cell--last::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #d4b47c35;
+  pointer-events: none;
+  z-index: 1;
+}
+.board-cell--check::after, .board-cell--invalid::after, .board-cell--capture::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 2px solid #d96b5baa;
+  border-radius: 12%;
+  box-shadow: inset 0 0 16px #dc645b88, 0 0 8px #dc645b55;
+  pointer-events: none;
+  z-index: 6;
+}
+.board-cell--check::after { animation: check-pulse 1.8s ease-in-out infinite; }
+.board-cell--mate::after { border-color: #e6cb93; }
+.board--mate .chess-board__cell:not(.board-cell--mate) { filter: brightness(.78); }
+.board-cell--invalid::after { animation: invalid-feedback 350ms ease-out both; }
+.board-cell--capture::after {
+  border-color: #e6cb93;
+  box-shadow: inset 0 0 16px #d4b47c88;
+  animation: capture-feedback 450ms ease-out both;
+}
+.board-promotion { animation: promotion-in 400ms ease-out; }
+.checkers-board__cell--selected .checkers-piece__body { box-shadow: none; }
+.checkers-piece--interactive:hover { transform: none; }
+.checkers-board__cell--selected .board-piece-motion,
+.chess-board__cell--selected .board-piece-motion { filter: drop-shadow(0 3px 4px #0008); }
+@media (hover: hover) {
+  .checkers-piece--interactive, .chess-board__cell .chess-piece { transition: filter 180ms ease, translate 180ms ease; }
+  .checkers-piece--interactive:hover, .chess-board__cell:enabled:hover .chess-piece {
+    translate: 0 -2px;
+    filter: drop-shadow(0 4px 4px #0008);
+  }
+}
+@keyframes selection-in { from { opacity: 0; scale: .82; } to { opacity: 1; scale: 1; } }
+@keyframes check-pulse { 50% { box-shadow: inset 0 0 22px #dc645baa, 0 0 9px #dc645b66; } }
+@keyframes invalid-feedback { 0%, 35% { opacity: 1; } 20%, 60% { translate: 2px 0; } 40%, 80% { translate: -2px 0; } 100% { opacity: 0; } }
+@keyframes capture-feedback { from { opacity: 1; } to { opacity: 0; } }
+@keyframes promotion-in { from { opacity: .4; scale: .8; } to { opacity: 1; scale: 1; } }
+.match-toast { animation: result-in 300ms ease-out; }
+@keyframes result-in { from { opacity: 0; } to { opacity: 1; } }
+ .board-turn-forward .checkers-board__grid,
+ .board-turn-forward .chess-board__grid { animation: board-turn-forward 440ms ease-in-out; }
+ .board-turn-back .checkers-board__grid,
+ .board-turn-back .chess-board__grid { animation: board-turn-back 440ms ease-in-out; }
+ .board-turn-forward .board-piece-motion { animation: piece-turn-forward 440ms ease-in-out; }
+ .board-turn-back .board-piece-motion { animation: piece-turn-back 440ms ease-in-out; }
+@keyframes board-turn-forward { from { rotate: -180deg; } to { rotate: 0deg; } }
+@keyframes board-turn-back { from { rotate: 180deg; } to { rotate: 0deg; } }
+@keyframes piece-turn-forward { from { rotate: 180deg; } to { rotate: 0deg; } }
+@keyframes piece-turn-back { from { rotate: -180deg; } to { rotate: 0deg; } }
+.board-flip-control { margin-bottom: .5rem; }
+.board-flip-control svg { transition: transform 180ms ease; }
+.board-flip-control:hover svg { transform: rotate(25deg); }
+@media (prefers-reduced-motion: reduce) {
+  .board-piece-motion, .board-cell--check::after, .board-cell--invalid::after,
+  .board-cell--capture::after, .board-promotion, .board-move-hint,
+  .checkers-board__cell--selected::after, .chess-board__cell--selected::after,
+  [data-local="true"] .checkers-board__grid, [data-local="true"] .chess-board__grid,
+  [data-local="true"] .board-piece-motion, .match-toast { animation: none !important; }
+  .board-flip-control svg { transition: none; }
+}
+.board-flip-control { width: auto; align-self: center; padding: .45rem .8rem; min-height: 36px; }
+.board-cell--departure::after {
+  content: ''; position: absolute; inset: 3px; border-radius: 50%;
+  border: 1px solid #e6cb93; pointer-events: none;
+  animation: capture-feedback 350ms ease-out both;
+}
+.checkers-piece--capture-target .checkers-piece__body {
+  box-shadow: 0 0 0 2px #e6cb93, 0 0 12px #d4b47c66;
+}
+.board-cell--check::after { border-color: #d96b5b; }
+.board-cell--mate::after { border-color: #e6cb93; }
+@media (prefers-reduced-motion: reduce) {
+  .board-cell--departure::after { animation: none; }
+}
+.game-page .board-flip-control { width: fit-content; align-self: center; }
+.checkers-board__cell.board-cell--last::before,
+.chess-board__cell.board-cell--last::before { background: #d4b47c35; }
+.checkers-board__cell.checkers-board__cell--selected,
+.chess-board__cell.chess-board__cell--selected { outline: none; box-shadow: none; }
+.chess-board__cell.chess-board__cell--selected:focus-visible { outline: 2px solid #e6cb93; outline-offset: -3px; }
+
+.board-flip-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.board-flip-options [role="switch"][aria-checked="true"] {
+  border-color: var(--gold-border, #927b53);
+}
+.board-flip-options button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

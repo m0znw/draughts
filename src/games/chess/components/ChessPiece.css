@@ -1,0 +1,15 @@
+.chess-piece {
+  display: block;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.chess-board__cell--dark .chess-piece--black {
+  filter: brightness(1.35)
+    drop-shadow(0 0 1px rgba(234, 209, 161, 0.85))
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+}

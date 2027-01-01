@@ -1,0 +1,34 @@
+.music-player {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 470px);
+  margin: 2rem auto 0;
+  color: var(--ivory);
+  background: #111116;
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px #0005;
+  text-align: left;
+}
+.music-player__main { display: flex; align-items: center; gap: .35rem; padding: .65rem .8rem; }
+.music-player__mark { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid var(--gold-border); border-radius: 9px; color: var(--gold); }
+.music-player__track { flex: 1; min-width: 0; display: grid; gap: .15rem; padding-left: .4rem; }
+.music-player__track strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; font-weight: 600; }
+.music-player__eyebrow { color: var(--gold); font-size: .62rem; text-transform: uppercase; letter-spacing: .14em; }
+.music-player button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; color: var(--ivory-muted); background: transparent; cursor: pointer; }
+.music-player button:hover, .music-player button:focus-visible { background: #ffffff12; color: var(--gold-bright); }
+.music-player button.music-player__play { background: var(--gold); color: #17130d; border-radius: 50%; }
+.music-player button:disabled { opacity: .45; cursor: default; }
+.music-player__details { display: grid; gap: .8rem; border-top: 1px solid var(--gold-border); padding: 1rem; }
+.music-player__details label { display: grid; gap: .35rem; font-size: .78rem; color: var(--ivory-muted); }
+.music-player__details select { width: 100%; padding: .5rem; border: 1px solid var(--gold-border); border-radius: 6px; background: #1b1b21; color: var(--ivory); }
+.music-player__details input { accent-color: var(--gold); }
+.music-player__details .music-player__check { display: flex; align-items: center; gap: .5rem; }
+.music-player__details small, .music-player > p { color: var(--ivory-subtle); font-size: .72rem; }
+.music-player > p { padding: 0 1rem .7rem; }
+@media (max-width: 380px) { .music-player__main { gap: .1rem; padding: .5rem; } .music-player__mark { display: none; } }
+.audio-settings { display: grid; gap: .85rem; }
+.audio-settings label { display: grid; gap: .35rem; font-size: .8rem; color: var(--ivory-muted); }
+.audio-settings input { width: 100%; accent-color: var(--gold); }
+.music-player .audio-settings button { display: flex; width: auto; height: auto; gap: .5rem; align-items: center; justify-content: center; padding: .5rem; border: 1px solid var(--gold-border); }
+

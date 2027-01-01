@@ -1,0 +1,58 @@
+.chess-game-page .board-frame > .chess-board {
+  position: relative;
+}
+
+.chess-history {
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold-border);
+  background: rgba(14, 14, 18, 0.78);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+}
+
+.chess-history h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(244, 239, 230, 0.1);
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.chess-history p, .chess-history ol {
+  padding-top: 0.75rem;
+  color: var(--ivory-muted);
+  font-size: 0.82rem;
+}
+
+.chess-history ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.chess-claim-options {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 1120px) {
+  .chess-game-page .chess-history { grid-column: 2; grid-row: 5; }
+}
+
+@media (max-width: 767px) {
+  .chess-game-page .chess-history { grid-column: 1 / -1; grid-row: 5; }
+  .chess-game-page .board-frame:has(.online-lobby-card) { aspect-ratio: auto; }
+  .chess-game-page .board-frame:has(.online-lobby-card) .chess-board { height: auto; aspect-ratio: 1; }
+  .chess-game-page .board-prematch-overlay:has(.online-lobby-card) { inset: 7px; padding: 0.4rem; }
+  .chess-game-page .online-lobby-card { padding: 0.75rem; gap: 0.5rem; }
+  .chess-game-page .start-match-btn { min-width: 0; }
+}
